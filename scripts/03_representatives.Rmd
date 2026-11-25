@@ -1,0 +1,62 @@
+---
+title: "03_representatives.Rmd"
+output: html_document
+date: "2026-11-25"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+For each sequence group, the representative is the sequence with the smallest mean JC69 distance to the other members of its group (the most typical sequence). Paths use `../` because this file is saved in `scripts/`.
+
+```{r}
+getwd()
+```
+
+## Load packages and data
+
+```{r}
+library(treesurgeon)   
+
+# Group assignments from 02_clustering.Rmd
+sequence_groups <- read.csv("../data/sequence_groups.csv")
+table(sequence_groups$group)
+
+# Recalculate the JC69 distances from the alignment
+alignment <- read.dna("../data/all_sequences_aligned.fasta", format = "fasta")
+jc_dist <- ape::dist.dna(alignment, model = "JC69")
+jc_matrix <- as.matrix(jc_dist)
+```
+
+## Select the representative for each group
+
+```{r}
+groups <- sort(unique(sequence_groups$group))
+representatives <- character(length(groups))
+
+for (g in groups) {
+  members <- sequence_groups$sequence[sequence_groups$group == g]
+  group_dist <- jc_matrix[members, members]
+  mean_dist <- rowMeans(group_dist)
+  representatives[g] <- names(which.min(mean_dist))
+}
+
+representatives
+```
+
+## Save the representative DNA sequences
+
+```{r}
+# Get the original (unaligned) DNA for each representative
+raw_seqs <- read.dna("../data/sequences_by_outlet/all_sequences.fasta", format = "fasta")
+rep_seqs <- raw_seqs[representatives]
+names(rep_seqs) <- paste0("Group", groups, "_", representatives)
+
+# Check their lengths
+sapply(rep_seqs, length)
+
+# Save for the Python ORF step
+write.dna(rep_seqs, "../data/representatives.fasta", format = "fasta",
+          colsep = "", nbcol = -1)
+```
