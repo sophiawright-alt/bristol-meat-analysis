@@ -54,7 +54,7 @@
 
 \- Sequence: NP\_418414.1, RNA polymerase subunit beta, Escherichia coli K-12 MG1655 (Pseudomonadota), chosen as outside both Actinomycetota and Bacillota (Hug et al., 2016)
 
-\- Downloaded from NCBI Protein (Send to → File → FASTA)
+\- Downloaded from NCBI Protein 
 
 \- Homology check: NCBI BLASTp "Align two or more sequences", default settings, Group 5 protein vs NP\_418414.1: 88% query cover, 60.15% identity, E-value 0.0
 
@@ -90,13 +90,13 @@
 
 \- Date: 29/11/2026
 
-\- Tool: R (treesurgeon / phangorn), script: scripts/06\_tree.Rmd (no manual steps)
+\- Tool: R (treesurgeon / phangorn), script: scripts/06\_tree.Rmd 
 
 \- Input: data/tree\_input\_aligned.fasta
 
 \- Method: neighbour-joining starting tree (WAG distances), then maximum-likelihood optimisation (NNI) under WAG and LG models
 
-\- Model selection: WAG preferred over LG by AIC (AIC(WAG) − AIC(LG) = XXX)
+\- Model selection: WAG preferred over LG by AIC (AIC(WAG) − AIC(LG) = -54.88481)
 
 \- Support: 100 bootstrap replicates (set.seed(123))
 
