@@ -12,7 +12,7 @@ knitr::opts_chunk$set(echo = TRUE)
 ```{r}
 library(treesurgeon)
 
-aa <- read.phyDat("data/tree_input_aligned.fasta", format = "fasta", type = "AA")
+aa <- read.phyDat("../data/tree_input_aligned.fasta", format = "fasta", type = "AA")
 aa
 ```
 
@@ -60,8 +60,9 @@ plot(rooted_LGtree, cex = 0.6, no.margin = TRUE)
 AIC(fitWAG) - AIC(fitLG)
 ```
 
-## 3.4 Assessing support for the tree using bootstrapping
+## Assessing support for the tree using bootstrapping
 ```{r}
+set.seed(123)
 bs <- bootstrap.pml(fitWAG, bs = 100, multicore = FALSE, optNni = TRUE, control = pml.control(trace = 0))
 rooted_WAGtree <- clade_support(trees = bs, con = rooted_WAGtree, digits = 2)
 
@@ -71,8 +72,9 @@ nodelabels(text = rooted_WAGtree$node.label, col = "darkred", cex = 0.6, frame =
 
 ## Save Figure 3
 ```{r}
+sup <- round(as.numeric(rooted_WAGtree$node.label) * 100)
 png("../figures/fig3_rpoB_tree.png", width = 2400, height = 2000, res = 300)
-plot(rooted_LGtree, cex = 0.6, no.margin = TRUE, use.edge.length = F)
-nodelabels(text = rooted_LGtree$node.label, col = "darkred", cex = 0.6, frame = "none")
+plot(rooted_WAGtree, cex = 0.6, no.margin = TRUE, use.edge.length = F)
+nodelabels(text = sup, col = "darkred", cex = 0.6, frame = "none", adj = c(1.2, -0.4) )
 dev.off()
 ```
