@@ -2,7 +2,7 @@
 
 
 
-Step 2a: DNA alignment
+\## Step 2a: DNA alignment
 
 \- Date: 23/11/2026
 
@@ -18,7 +18,7 @@ Step 2a: DNA alignment
 
 
 
-Step 5a: BLASTp of predicted proteins
+\## Step 5a: BLASTp of predicted proteins
 
 \- Date: 28–29/11/2026
 
@@ -32,7 +32,7 @@ Step 5a: BLASTp of predicted proteins
 
 
 
-Step 5b: Reference sequence selection
+\## Step 5b: Reference sequence selection
 
 \- Date: 28–29/11/2026
 
@@ -44,11 +44,11 @@ Step 5b: Reference sequence selection
 
 \- Output: results/group1\_refs.fasta to results/group5\_refs.fasta
 
-\- Accessions and reasons for each choice: results/blastp reference table.xlsx
+\- Accessions and reasons for each choice: results/blastp\_reference\_table.xlsx
 
 
 
-Step 5c: Outgroup
+\## Step 5c: Outgroup
 
 \- Date: 29/11/2026
 
@@ -58,11 +58,11 @@ Step 5c: Outgroup
 
 \- Homology check: NCBI BLASTp "Align two or more sequences", default settings, Group 5 protein vs NP\_418414.1: 88% query cover, 60.15% identity, E-value 0.0
 
-\- Output: results/outgroup.fasta; screenshot results/outgroup\_blastp\_check.png
+\- Output: results/outgroup.fasta
 
 
 
-Step 5d: File preparation
+\## Step 5d: File preparation
 
 \- Downloaded reference files renamed from .fasta.txt to .fasta, and NP\_418414.1.faa renamed to outgroup.fasta
 
@@ -70,7 +70,7 @@ Step 5d: File preparation
 
 
 
-Step 6: Protein alignment
+\## Step 6: Protein alignment
 
 \- Date: 29/11/2026
 
@@ -83,4 +83,26 @@ Step 6: Protein alignment
 \- Input: data/tree\_input.fasta (5 representative proteins, 20 reference sequences, 1 outgroup)
 
 \- Output: data/tree\_input\_aligned.fasta
+
+
+
+\## Step 7: Phylogenetic tree
+
+\- Date: 29/11/2026
+
+\- Tool: R (treesurgeon / phangorn), script: scripts/06\_tree.Rmd (no manual steps)
+
+\- Input: data/tree\_input\_aligned.fasta
+
+\- Method: neighbour-joining starting tree (WAG distances), then maximum-likelihood optimisation (NNI) under WAG and LG models
+
+\- Model selection: WAG preferred over LG by AIC (AIC(WAG) − AIC(LG) = XXX)
+
+\- Support: 100 bootstrap replicates (set.seed(123))
+
+\- Rooting: rooted on Escherichia coli RpoB (NP\_418414.1) with root\_node()
+
+\- Output: figures/fig3\_rpoB\_tree.png
+
+\- Note: a BioNJ tree was first built on phylogeny.fr (MUSCLE + Gblocks, default settings), but Gblocks trimming removed too much variation to separate closely related sequences, so the final tree was built in R from the untrimmed Clustal Omega alignment.
 
