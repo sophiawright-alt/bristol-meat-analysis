@@ -8,11 +8,7 @@ date: "2026-11-25"
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-For each sequence group, the representative is the sequence with the smallest mean JC69 distance to the other members of its group (the most typical sequence). Paths use `../` because this file is saved in `scripts/`.
 
-```{r}
-getwd()
-```
 
 ## Load packages and data
 
@@ -23,9 +19,11 @@ library(treesurgeon)
 sequence_groups <- read.csv("../data/sequence_groups.csv")
 table(sequence_groups$group)
 
-# Recalculate the JC69 distances from the alignment
+# calculate the JC69 distances from the alignment
 alignment <- read.dna("../data/all_sequences_aligned.fasta", format = "fasta")
+
 jc_dist <- ape::dist.dna(alignment, model = "JC69")
+
 jc_matrix <- as.matrix(jc_dist)
 ```
 

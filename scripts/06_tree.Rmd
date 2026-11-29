@@ -1,0 +1,78 @@
+---
+title: "06_tree.Rmd"
+output: html_document
+date: "2026-11-29"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Load packages and alignment
+```{r}
+library(treesurgeon)
+
+aa <- read.phyDat("data/tree_input_aligned.fasta", format = "fasta", type = "AA")
+aa
+```
+
+## Estimate a neighbour-joining tree
+```{r}
+dm <- dist.ml(aa, model = "WAG")
+nj_tree <- nj(dm)
+plot(nj_tree, cex = 0.6, no.margin = TRUE, type = "unrooted", lab4ut = "axial")
+```
+
+## 3.2 Root the tree using the outgroup
+```{r}
+OG <- which(nj_tree$tip.label == "Escherichia_coli_NP_418414.1")
+rooted_NJtree <- root_node(nj_tree, OG)
+plot(rooted_NJtree, cex = 0.6, no.margin = TRUE)
+plot(rooted_NJtree, cex = 0.6, no.margin = TRUE, use.edge.length = F)
+```
+
+## Estimate a tree using Maximum Likelihood (WAG model)
+```{r}
+fit <- pml(nj_tree, data = aa, model = "WAG")
+fitWAG <- optim.pml(
+  fit,
+  rearrangement = "NNI",
+  model = "WAG"
+)
+rooted_WAGtree <- root_node(fitWAG$tree, OG)
+plot(rooted_WAGtree, cex = 0.6, no.margin = TRUE)
+```
+
+## (LG model)
+```{r}
+fit <- pml(nj_tree, data = aa, model = "LG")
+fitLG <- optim.pml(
+  fit,
+  rearrangement = "NNI",
+  model = "LG"
+)
+rooted_LGtree <- root_node(fitLG$tree, OG)
+plot(rooted_LGtree, cex = 0.6, no.margin = TRUE)
+```
+
+## Model selection using AIC
+```{r}
+AIC(fitWAG) - AIC(fitLG)
+```
+
+## 3.4 Assessing support for the tree using bootstrapping
+```{r}
+bs <- bootstrap.pml(fitWAG, bs = 100, multicore = FALSE, optNni = TRUE, control = pml.control(trace = 0))
+rooted_WAGtree <- clade_support(trees = bs, con = rooted_WAGtree, digits = 2)
+
+plot(rooted_WAGtree, cex = 0.6, no.margin = TRUE, use.edge.length = F)
+nodelabels(text = rooted_WAGtree$node.label, col = "darkred", cex = 0.6, frame = "none")
+```
+
+## Save Figure 3
+```{r}
+png("../figures/fig3_rpoB_tree.png", width = 2400, height = 2000, res = 300)
+plot(rooted_LGtree, cex = 0.6, no.margin = TRUE, use.edge.length = F)
+nodelabels(text = rooted_LGtree$node.label, col = "darkred", cex = 0.6, frame = "none")
+dev.off()
+```

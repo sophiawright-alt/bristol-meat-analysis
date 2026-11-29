@@ -8,13 +8,12 @@ sequences = list(SeqIO.parse("data/representatives.fasta", "fasta"))
 # Print number of sequences
 print("Number of sequences:", len(sequences))
 
-aa_sequences = []   # List to store output amino-acid SeqRecord objects
+aa_sequences = []
 
 for record in sequences:
-    dna_seq = record.seq   # Nucleotide sequence from the FASTA record
+    dna_seq = record.seq
 
-    best_orf = ""          # Will store the longest ORF found across all frames
-    # Will store which frame (0,1,2) contains the longest ORF
+    best_orf = ""
     best_frame = None
     best_strand = None
 
@@ -54,17 +53,17 @@ for record in sequences:
     # Create a new SeqRecord containing the longest ORF for this sequence
     aa_record = SeqRecord(
         best_protein,
-        id=record.id,                      # Keep the same FASTA ID
+        id=record.id,
         name=record.id,
-        description=record.description,    # Preserve full original header
+        description=record.description,
         annotations={
             "type": "longest ORF",
-            "frame": best_frame,           # Which reading frame the ORF came from
+            "frame": best_frame,
             "strand": best_strand
         }
     )
 
-    aa_sequences.append(aa_record)         # Add to output list
+    aa_sequences.append(aa_record)
 
 # Write all translated longest-ORF sequences to a FASTA file
 SeqIO.write(aa_sequences, "data/proteins.fasta", "fasta")
