@@ -1,4 +1,4 @@
-
+#!/bin/bash
 cd data/sequences_by_outlet
 
 mkdir -p working
