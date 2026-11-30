@@ -46,6 +46,7 @@ colnames(pcoa_df) <- paste0("PCoA", seq_len(ncol(pcoa_df)))
 ```{r}
 eig <- pcoa_result$eig
 variance <- 100 * eig / sum(eig[eig > 0])
+round(variance[1:4], 1)
 ```
 
 # Add outlet for each sequence
@@ -66,19 +67,7 @@ fig1 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Outlet)) +
 fig1
 ggsave("../figures/fig1_pcoa_by_outlet.png", fig1, width = 7, height = 5, dpi = 300)
 ```
-# Plot PCoA3 against PCoA4, coloured by k-means cluster
-```{r}
-figS1 <- ggplot(pcoa_df, aes(x = PCoA3, y = PCoA4, colour = Clusters)) +
-  geom_point(size = 3, alpha = 0.9) +
-  labs(
-    x = paste0("PCoA3 (", round(variance[3], 1), "%)"),
-    y = paste0("PCoA4 (", round(variance[4], 1), "%)"),
-    colour = "Sequence group"
-  ) +
-  theme_classic()
-figS1
-ggsave("../figures/figS1_pcoa_axes3_4_by_group.png", figS1, width = 7, height = 5, dpi = 300)
-```
+
 
 # Extract all 10 PCoA axes for clustering
 ```{r}
@@ -108,6 +97,7 @@ for (i in seq_along(k_values)) {
 
   mean_silhouette[i] <- mean(sil[, "sil_width"])
 }
+mean_silhouette
 ```
 
 # Plot the results
@@ -156,6 +146,20 @@ fig2 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
   theme_classic()
 fig2
 ggsave("../figures/fig2_pcoa_by_group.png", fig2, width = 7, height = 5, dpi = 300)
+```
+
+# Plot PCoA3 against PCoA4, coloured by k-means cluster
+```{r}
+figS1 <- ggplot(pcoa_df, aes(x = PCoA3, y = PCoA4, colour = Clusters)) +
+  geom_point(size = 3, alpha = 0.9) +
+  labs(
+    x = paste0("PCoA3 (", round(variance[3], 1), "%)"),
+    y = paste0("PCoA4 (", round(variance[4], 1), "%)"),
+    colour = "Sequence group"
+  ) +
+  theme_classic()
+figS1
+ggsave("../figures/figS1_pcoa_axes3_4_by_group.png", figS1, width = 7, height = 5, dpi = 300)
 ```
 
 # Compare groups with outlets
