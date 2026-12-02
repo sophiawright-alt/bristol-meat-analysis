@@ -86,22 +86,14 @@
 
 
 
-## Step 7: Phylogenetic tree
+## Step 7: Phylogeny
 
-- Date: 29/11/2026
-
-- Tool: R (treesurgeon / phangorn), script: scripts/06_tree.Rmd 
-
-- Input: data/tree_input_aligned.fasta
-
-- Method: neighbour-joining starting tree (WAG distances), then maximum-likelihood optimisation (NNI) under WAG and LG models
-
-- Model selection: WAG preferred over LG by AIC (AIC(WAG) − AIC(LG) = -54.88481)
-
-- Support: 100 bootstrap replicates (set.seed(123))
-
-- Rooting: rooted on Escherichia coli RpoB (NP_418414.1) with root_node()
-
+- Script: scripts/06_tree.Rmd (run in RStudio)
+- Input: data/tree_input_aligned.fasta (26 sequences, 1,560 positions)
+- Models compared by AIC: WAG, LG, WAG+G, LG+G (+G = 4 gamma rate categories, optGamma = TRUE)
+- AIC: LG+G 37361.18, WAG+G 37557.30, WAG 39202.04, LG 39256.92; LG+G selected
+- Tree: NJ starting tree (WAG distances), ML optimisation with NNI, 100 bootstrap replicates, set.seed(123)
+- Rooted on Escherichia_coli_NP_418414.1
 - Output: figures/fig3_rpoB_tree.png
 
 

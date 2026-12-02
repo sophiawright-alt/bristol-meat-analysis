@@ -14,6 +14,8 @@ library(ggplot2)
 library(treesurgeon)
 ```
 
+
+
 ```{r}
 alignment <- read.dna("../data/all_sequences_aligned.fasta", format = "fasta")
 ```
@@ -27,6 +29,12 @@ jc_dist <- ape::dist.dna(
 )
 ```
 
+# Calculate TN93 distances 
+```{r}
+tn93_dist <- ape::dist.dna(alignment, model = "TN93")
+```
+
+
 # Perform PCoA
 ```{r}
 pcoa_result <- cmdscale(
@@ -34,6 +42,7 @@ pcoa_result <- cmdscale(
   k = 10,
   eig = TRUE
 )
+tn93_pcoa <- cmdscale(tn93_dist, k = 10, eig = TRUE)
 ```
 
 # Extract PCoA coordinates
@@ -58,6 +67,7 @@ pcoa_df$Outlet <- substr(rownames(pcoa_df), 1, 9)
 ```{r}
 fig1 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Outlet)) +
   geom_point(size = 3, alpha = 0.8) +
+  scale_colour_manual(values = unname(palette.colors(palette = "Okabe-Ito"))[-1]) +
   labs(
     x = paste0("PCoA1 (", round(variance[1], 1), "%)"),
     y = paste0("PCoA2 (", round(variance[2], 1), "%)"),
@@ -100,6 +110,26 @@ for (i in seq_along(k_values)) {
 mean_silhouette
 ```
 
+# Test different numbers of clusters (TN93)
+```{r}
+set.seed(123)
+tn93_silhouette <- numeric(length(k_values))
+
+for (i in seq_along(k_values)) {
+
+  km_test <- kmeans(
+    tn93_pcoa$points,
+    centers = k_values[i],
+    nstart = 25
+  )
+
+  sil <- silhouette(km_test$cluster, dist(tn93_pcoa$points))
+
+  tn93_silhouette[i] <- mean(sil[, "sil_width"])
+}
+tn93_silhouette
+```
+
 # Plot the results
 ```{r}
 plot(
@@ -129,6 +159,19 @@ km_optimal <- kmeans(
 )
 ```
 
+# Rerun k-means on the TN93 PCoA and compare with JC69
+```{r}
+set.seed(123)
+
+km_tn93 <- kmeans(
+  tn93_pcoa$points,
+  centers = optimal_k,
+  nstart = 25
+)
+
+table(JC69 = km_optimal$cluster, TN93 = km_tn93$cluster)
+```
+
 # Store cluster assignments
 ```{r}
 pcoa_df$Clusters <- factor(km_optimal$cluster)
@@ -136,7 +179,7 @@ pcoa_df$Clusters <- factor(km_optimal$cluster)
 
 # Plot PCoA1 against PCoA2, coloured by k-means cluster
 ```{r}
-fig2 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
+fig2 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) + scale_colour_manual(values = c("#E69F00", "#56B4E9", "#009E73", "#CC79A7", "#0072B2"))+
   geom_point(size = 3, alpha = 0.9) +
   labs(
     x = paste0("PCoA1 (", round(variance[1], 1), "%)"),
@@ -151,7 +194,7 @@ ggsave("../figures/fig2_pcoa_by_group.png", fig2, width = 7, height = 5, dpi = 3
 # Plot PCoA3 against PCoA4, coloured by k-means cluster
 ```{r}
 figS1 <- ggplot(pcoa_df, aes(x = PCoA3, y = PCoA4, colour = Clusters)) +
-  geom_point(size = 3, alpha = 0.9) +
+  geom_point(size = 3, alpha = 0.9) + scale_colour_manual(values = c("#E69F00", "#56B4E9", "#009E73", "#CC79A7", "#0072B2")) +
   labs(
     x = paste0("PCoA3 (", round(variance[3], 1), "%)"),
     y = paste0("PCoA4 (", round(variance[4], 1), "%)"),
@@ -176,3 +219,4 @@ sequence_groups <- data.frame(
 )
 write.csv(sequence_groups, "../data/sequence_groups.csv", row.names = FALSE)
 ```
+
