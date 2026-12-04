@@ -214,7 +214,7 @@ BLAST hit ranks may differ slightly if the search is repeated later, because the
 - **Unresolved species.** Group 2 cannot be separated from *L. argentoratensis* with RpoB alone (about one amino-acid difference; 65% bootstrap). This does not affect the conclusions, because neither species causes food poisoning.
 - **Group 5 and *S. argenteus*.** Group 5 is only narrowly separated from *S. argenteus* (99.6% identity; 96% bootstrap). *S. argenteus* has also caused staphylococcal food poisoning, so outlets 1 and 2 remain the priority either way.
 - **Model and support.** The +I (invariant sites) model was not tested, and 100 bootstrap replicates were used to keep run times manageable; 1,000 would give more stable support values.
-- **Manual steps.** BLAST, reference selection and alignment were done on websites, so they are documented rather than scripted. With more time I would script them, for example by running BLAST and Clustal Omega on the Blue Pebble HPC and fetching sequences with NCBI E-utilities, so that the whole pipeline runs end to end.
+- **Manual steps.** BLAST, reference selection and alignment used web tools, as in the practicals, so they are documented step by step rather than scripted. A fully automated version could run BLAST and Clustal Omega on the Blue Pebble HPC and fetch sequences with NCBI E-utilities, although choosing references would still need manual checking.
 
 ---
 
