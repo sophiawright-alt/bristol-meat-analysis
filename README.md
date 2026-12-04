@@ -37,7 +37,8 @@ data/
   sequence_groups.csv                          outlet and group for each sequence (Step 3)
   representatives.fasta                        one representative DNA sequence per group (Step 4)
   proteins.fasta                               predicted proteins, longest ORFs (Step 5)
-  tree_input.fasta                             5 proteins + 20 references + outgroup (Step 7)
+  tree_input_raw.fasta                         proteins + references + outgroup, original headers (Step 7)
+  tree_input.fasta                             the same 26 sequences with tidied Genus_species_accession headers (Step 7)
   tree_input_aligned.fasta                     protein alignment (Clustal Omega, manual, Step 8)
 scripts/
   01_combine_sequences.sh                      combine FASTA files, add outlet to headers
@@ -55,9 +56,10 @@ results/
 figures/
   fig1_pcoa_by_outlet.png                      Figure 1: PCoA axes 1–2 by outlet
   fig2_pcoa_by_group.png                       Figure 2: PCoA axes 1–2 by group
-  figS1_pcoa_axes3_4_by_group.png              Figure 3: PCoA axes 3–4 by group
-  fig3_rpoB_tree.png                           Figure 4: rooted ML tree
+  fig3_pcoa_axes3_4_by_group.png               Figure 3: PCoA axes 3–4 by group
+  fig4_rpoB_tree.png                           Figure 4: rooted ML tree
 manual_steps.md                                full record of every manual (web-based) step
+bristol-meat-analysis.Rproj                    RStudio project file
 ```
 
 ---
