@@ -32,7 +32,7 @@ nj_tree <- nj(dm)
 plot(nj_tree, cex = 0.6, no.margin = TRUE, type = "unrooted", lab4ut = "axial")
 ```
 
-## 3.2 Root the tree using the outgroup
+## Root the tree using the outgroup
 ```{r}
 OG <- which(nj_tree$tip.label == "Escherichia_coli_NP_418414.1")
 rooted_NJtree <- root_node(nj_tree, OG)
