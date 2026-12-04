@@ -202,7 +202,7 @@ figS1 <- ggplot(pcoa_df, aes(x = PCoA3, y = PCoA4, colour = Clusters)) +
   ) +
   theme_classic()
 figS1
-ggsave("../figures/figS1_pcoa_axes3_4_by_group.png", figS1, width = 7, height = 5, dpi = 300)
+ggsave("../figures/fig3_pcoa_axes3_4_by_group.png", figS1, width = 7, height = 5, dpi = 300)
 ```
 
 # Compare groups with outlets

@@ -98,6 +98,7 @@ nodelabels(text = rooted_LG_Gtree$node.label, col = "darkred", cex = 0.6, frame 
 ## Colour tips by group
 ```{r}
 group_cols <- unname(palette.colors(palette = "Okabe-Ito"))[2:6]
+group_cols[4] <- "#CC79A7"
 tips <- rooted_LG_Gtree$tip.label
 tip_cols <- rep("black", length(tips))
 
@@ -107,17 +108,42 @@ tip_cols[grepl("Group3|Brachybacterium|Devriesea|Actinotalea", tips)] <- group_c
 tip_cols[grepl("Group4|Bifidobacterium|Gardnerella|Luteimicrobium", tips)] <- group_cols[4]
 tip_cols[grepl("Group5|Staphylococcus|Mammaliicoccus|Salinicoccus", tips)] <- group_cols[5]
 tip_cols[grepl("Escherichia", tips)] <- "red"
-
-data.frame(tips, tip_cols)
+```
+```{r}
+tip_font <- ifelse(is_rep, 2, 3)
 ```
 
-
-
-## Save Figure 3
+## Save Figure 4
 ```{r}
-sup <- round(as.numeric(rooted_WAGtree$node.label) * 100)
-png("../figures/fig3_rpoB_tree.png", width = 2400, height = 2000, res = 300)
-plot(rooted_WAGtree, cex = 0.6, no.margin = TRUE, use.edge.length = F, tip.colour = tip_cols)
-nodelabels(text = sup, col = "darkred", cex = 0.6, frame = "none", adj = c(1.2, -0.4) )
+tree_plot <- rooted_LG_Gtree
+
+rep_labels <- c(
+  "Group1_outlet_05_seq033" = "GROUP 1 representative (outlets 1-6, 8)",
+  "Group2_outlet_08_seq092" = "GROUP 2 representative (outlets 1-8)",
+  "Group3_outlet_05_seq074" = "GROUP 3 representative (outlets 1-8)",
+  "Group4_outlet_02_seq053" = "GROUP 4 representative (outlets 2, 4-8)",
+  "Group5_outlet_02_seq077" = "GROUP 5 representative (outlets 1-2 only)"
+)
+is_rep <- tree_plot$tip.label %in% names(rep_labels)
+tree_plot$tip.label[is_rep] <- rep_labels[tree_plot$tip.label[is_rep]]
+
+sup <- as.character(round(as.numeric(tree_plot$node.label) * 100))
+sup[1] <- ""
+sup[sup == "0"] <- ""
+
+png("../figures/fig4_rpoB_tree.png", width = 2400, height = 2000, res = 300)
+plot(tree_plot, cex = 0.6, no.margin = TRUE, tip.color = tip_cols, font = tip_font)
+nodelabels(text = sup, col = "darkred", cex = 0.45, frame = "none", adj = c(1.2, -0.4))
+add.scale.bar(x = 0, y = 6, length = 0.1, cex = 0.6)
+legend("bottomleft",
+       legend = c("Group 1 (M. luteus)", "Group 2 (L. plantarum group)",
+                  "Group 3 (B. alimentarium)", "Group 4 (B. longum)",
+                  "Group 5 (S. aureus)", "Outgroup (E. coli)"),
+       col = c(group_cols, "red"), pch = 15, cex = 0.55, bty = "n",
+       title = "Tip colour = group whose BLAST\nsearch supplied the sequence",
+       title.adj = 0)
 dev.off()
 ```
+
+
+
