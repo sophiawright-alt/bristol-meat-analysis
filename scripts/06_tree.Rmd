@@ -8,6 +8,15 @@ date: "2026-11-29"
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+```{r}
+R.version.string
+packageVersion("ape")
+packageVersion("phangorn")
+packageVersion("cluster")
+packageVersion("ggplot2")
+packageVersion("treesurgeon")
+```
+
 ## Load packages and alignment
 ```{r}
 library(treesurgeon)
@@ -109,9 +118,7 @@ tip_cols[grepl("Group4|Bifidobacterium|Gardnerella|Luteimicrobium", tips)] <- gr
 tip_cols[grepl("Group5|Staphylococcus|Mammaliicoccus|Salinicoccus", tips)] <- group_cols[5]
 tip_cols[grepl("Escherichia", tips)] <- "red"
 ```
-```{r}
-tip_font <- ifelse(is_rep, 2, 3)
-```
+
 
 ## Save Figure 4
 ```{r}
@@ -126,7 +133,7 @@ rep_labels <- c(
 )
 is_rep <- tree_plot$tip.label %in% names(rep_labels)
 tree_plot$tip.label[is_rep] <- rep_labels[tree_plot$tip.label[is_rep]]
-
+tip_font <- ifelse(is_rep, 2, 3)
 sup <- as.character(round(as.numeric(tree_plot$node.label) * 100))
 sup[1] <- ""
 sup[sup == "0"] <- ""
