@@ -55,10 +55,10 @@ results/
   blastp_reference_table.xlsx                  every reference with accession, identity, rank and reason
 figures/
   fig1_pcoa_by_outlet.png                      Report Figure 1: PCoA axes 1–2 by outlet
-  silhouette_by_k.png                          Report Figure 2: mean silhouette width for k = 2–10 (JC69 and TN93)
-  fig2_pcoa_by_group.png                       Report Figure 3: PCoA axes 1–2 by group
-  fig3_pcoa_axes3_4_by_group.png               Report Figure 4: PCoA axes 3–4 by group
-  fig4_rpoB_tree.png                           Report Figure 5: rooted ML tree
+  fig2_silhouette_by_k.png                          Report Figure 2: mean silhouette width for k = 2–10 (JC69 and TN93)
+  fig3_pcoa_by_group.png                       Report Figure 3: PCoA axes 1–2 by group
+  fig4_pcoa_axes3_4_by_group.png               Report Figure 4: PCoA axes 3–4 by group
+  fig5_rpoB_tree.png                           Report Figure 5: rooted ML tree
 manual_steps.md                                full record of every manual (web-based) step
 ```
 
