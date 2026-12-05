@@ -33,6 +33,7 @@ A reproducible bioinformatics pipeline that analyses 100 bacterial DNA sequences
 data/
   sequences_by_outlet/outlet_01 … outlet_08/   raw input FASTA files (one per isolate, provided by the course)
   sequences_by_outlet/all_sequences.fasta      combined sequences with outlet in each header (Step 1)
+  sequences_by_outlet/working/                 one file per outlet with outlet-prefixed headers (intermediate, Step 1)
   all_sequences_aligned.fasta                  DNA alignment (Clustal Omega, manual, Step 2)
   sequence_groups.csv                          outlet and group for each sequence (Step 3)
   representatives.fasta                        one representative DNA sequence per group (Step 4)
@@ -47,7 +48,6 @@ scripts/
   04_orfs.py                                   six-frame ORF prediction and translation
   05_combine_for_alignment.sh                  combine proteins, references and outgroup; tidy headers
   06_tree.Rmd                                  model comparison, ML tree, bootstrap, Figure 5
-  *.html                                       knitted output of each R Markdown file
 results/
   groupN_blastp_nr.csv                         BLASTp hit tables, 5,000 hits per group
   groupN_refs.fasta                            the four selected references per group
@@ -103,19 +103,19 @@ git clone https://github.com/sophiawright-alt/bristol-meat-analysis.git
 cd bristol-meat-analysis
 ```
 
-Bash and Python scripts are run from the repository root. R Markdown files are run from the `scripts/` folder, because they use `../` paths: open each one in RStudio and click **Knit**, or run the chunks in order. Steps marked **Manual** are web-based; their outputs are already in the repository, so any manual step can be skipped and the pipeline continued from the saved file.
+Bash and Python scripts are run from the repository root. R Markdown files are run from the `scripts/` folder, because they use `../` paths: open each one in RStudio and run the chunks in order. Steps marked **Manual** are web-based; their outputs are already in the repository, so any manual step can be skipped and the pipeline continued from the saved file.
 
 | Order | Step | How | Output |
 |---|---|---|---|
 | 1 | Combine sequences | `bash scripts/01_combine_sequences.sh` | `data/sequences_by_outlet/all_sequences.fasta` (100 sequences) |
 | 2 | DNA alignment | **Manual:** Clustal Omega, DNA | `data/all_sequences_aligned.fasta` |
-| 3 | Sequence groups | Knit `scripts/02_clustering.Rmd` | Figures 1–4; `data/sequence_groups.csv` |
-| 4 | Representatives | Knit `scripts/03_representatives.Rmd` | `data/representatives.fasta` |
+| 3 | Sequence groups | `scripts/02_clustering.Rmd` | Figures 1–4; `data/sequence_groups.csv` |
+| 4 | Representatives | `scripts/03_representatives.Rmd` | `data/representatives.fasta` |
 | 5 | ORFs and translation | `python scripts/04_orfs.py` | `data/proteins.fasta` |
 | 6 | Identify proteins; choose references and outgroup | **Manual:** NCBI BLASTp and NCBI Protein | `results/` |
 | 7 | Combine for alignment | `bash scripts/05_combine_for_alignment.sh` | `data/tree_input.fasta` (26 sequences) |
 | 8 | Protein alignment | **Manual:** Clustal Omega, protein | `data/tree_input_aligned.fasta` |
-| 9 | Phylogeny | Knit `scripts/06_tree.Rmd` (about 5–10 minutes, mostly the bootstrap) | Figure 5 |
+| 9 | Phylogeny | `scripts/06_tree.Rmd` (about 5–10 minutes, mostly the bootstrap) | Figure 5 |
 
 ---
 
