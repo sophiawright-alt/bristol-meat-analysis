@@ -33,6 +33,7 @@ A reproducible bioinformatics pipeline that analyses 100 bacterial DNA sequences
 data/
   sequences_by_outlet/outlet_01 … outlet_08/   raw input FASTA files (one per isolate, provided by the course)
   sequences_by_outlet/all_sequences.fasta      combined sequences with outlet in each header (Step 1)
+  sequences_by_outlet/working/                 one file per outlet with outlet-prefixed headers (intermediate, Step 1)
   all_sequences_aligned.fasta                  DNA alignment (Clustal Omega, manual, Step 2)
   sequence_groups.csv                          outlet and group for each sequence (Step 3)
   representatives.fasta                        one representative DNA sequence per group (Step 4)
@@ -47,7 +48,6 @@ scripts/
   04_orfs.py                                   six-frame ORF prediction and translation
   05_combine_for_alignment.sh                  combine proteins, references and outgroup; tidy headers
   06_tree.Rmd                                  model comparison, ML tree, bootstrap, Figure 5
-  *.html                                       knitted output of each R Markdown file
 results/
   groupN_blastp_nr.csv                         BLASTp hit tables, 5,000 hits per group
   groupN_refs.fasta                            the four selected references per group
