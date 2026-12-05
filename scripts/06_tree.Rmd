@@ -120,7 +120,7 @@ tip_cols[grepl("Escherichia", tips)] <- "red"
 ```
 
 
-## Save Figure 4
+## Save Figure 5
 ```{r}
 tree_plot <- rooted_LG_Gtree
 
@@ -138,7 +138,7 @@ sup <- as.character(round(as.numeric(tree_plot$node.label) * 100))
 sup[1] <- ""
 sup[sup == "0"] <- ""
 
-png("../figures/fig4_rpoB_tree.png", width = 2400, height = 2000, res = 300)
+png("../figures/fig5_rpoB_tree.png", width = 2400, height = 2000, res = 300)
 plot(tree_plot, cex = 0.6, no.margin = TRUE, tip.color = tip_cols, font = tip_font)
 nodelabels(text = sup, col = "darkred", cex = 0.45, frame = "none", adj = c(1.2, -0.4))
 add.scale.bar(x = 0, y = 6, length = 0.1, cex = 0.6)
