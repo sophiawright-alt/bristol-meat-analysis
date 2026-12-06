@@ -16,12 +16,13 @@ for record in sequences:
     best_orf = ""
     best_frame = None
     best_strand = None
+    best_start = None
 
     print(f"\n=== {record.id} ===")
 
     for strand, strand_seq in [("+", dna_seq), ("-", dna_seq.reverse_complement())]:
 
-        # Translate sequence in all three forward reading frames
+        # Translate sequence in all three reading frames on this strand
         for frame in range(3):
             frame_seq = strand_seq[frame:]
             frame_seq = frame_seq[:len(frame_seq) - len(frame_seq) % 3]
@@ -43,9 +44,12 @@ for record in sequences:
                 best_orf = longest_in_frame
                 best_frame = frame
                 best_strand = strand
+                # Record the first codon of the ORF to check it is a table 11 start codon
+                start_nt = frame + 3 * str(protein).find(longest_in_frame)
+                best_start = str(strand_seq[start_nt:start_nt + 3])
 
     print(
-        f"Selected: strand {best_strand}, frame {best_frame}, {len(best_orf)} aa")
+        f"Selected: strand {best_strand}, frame {best_frame}, {len(best_orf)} aa, first codon {best_start}")
 
     # Convert the longest ORF string back into a Seq object
     best_protein = Seq(best_orf)
