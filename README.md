@@ -54,10 +54,10 @@ results/
   outgroup.fasta                               E. coli K-12 RpoB (NP_418414.1)
   blastp_reference_table.xlsx                  every reference with accession, identity, rank and reason
 figures/
-  fig1_pcoa_by_outlet.png                      Report Figure 1: PCoA axes 1–2 by outlet
-  fig2_silhouette_by_k.png                          Report Figure 2: mean silhouette width for k = 2–10 (JC69 and TN93)
-  fig3_pcoa_by_group.png                       Report Figure 3: PCoA axes 1–2 by group
-  fig4_pcoa_axes3_4_by_group.png               Report Figure 4: PCoA axes 3–4 by group
+  fig1_silhouette_by_k.png                     Report Figure 1: mean silhouette width for k = 2–10 (JC69 and TN93)
+  fig2_pcoa_by_group.png                       Report Figure 2: PCoA axes 1–2 by group
+  fig3_pcoa_axes3_4_by_group.png               Report Figure 3: PCoA axes 3–4 by group
+  fig4_pcoa_by_outlet.png                      Report Figure 4: PCoA axes 1–2 by outlet
   fig5_rpoB_tree.png                           Report Figure 5: rooted ML tree
 manual_steps.md                                full record of every manual (web-based) step
 ```
@@ -166,4 +166,46 @@ If the pipeline has been reproduced correctly, these values should match:
 | 3 | PCoA axes 1–4 explain 68.6%, 12.4%, 8.3% and 5.5%; best k = 5 (silhouette 0.806 with JC69, 0.787 with TN93; next best k = 3, 0.725 and 0.722); group sizes 22, 22, 22, 17, 17; JC69 and TN93 groups identical |
 | 3 | *S. aureus* group: 9 of 15 isolates at outlet 1, 8 of 15 at outlet 2, none elsewhere |
 | 4 | representatives: `Group1_outlet_05_seq033`, `Group2_outlet_08_seq092`, `Group3_outlet_05_seq074`, `Group4_outlet_02_seq053`, `Group5_outlet_02_seq077` |
-| 5 | one ORF per representative in forward frame 0, spanning the whole sequence;
+| 5 | one ORF per representative in forward frame 0, spanning the whole sequence|
+| 6 | all top hits are DNA-directed RNA polymerase subunit β, 99.8–99.9% identity, E = 0.0 |
+| 8 | 26 sequences, 1,560 aligned positions |
+| 9 | AIC: LG+G 37201.42, WAG+G 37396.88, WAG 39025.82, LG 39079.91; bootstrap values as in Figure 5 |
+
+BLAST hit ranks may differ slightly if the search is repeated later, because the NCBI database is updated continuously. The hit tables used here are saved in `results/`.
+
+---
+
+## Reflection on tools and approach
+
+**Preparing the data (Bash).** The raw data recorded each sequence's outlet only through the folder it was in, and that information would be lost as soon as the sequences were combined. A short Bash loop with `sed` wrote the outlet into every header, so it stayed with each sequence through every later step, including the outlet colours in Figure 4 and the outlet labels on the tree. The original files are never edited.
+
+**Distances and clustering (R).** I used Jukes–Cantor (JC69) distances rather than raw p-distances, because a site can change more than once and raw distances underestimate divergence. JC69 assumes equal base frequencies, but the alignment is 55.8% GC, so I repeated the clustering with TN93, which allows unequal frequencies; it gave exactly the same five groups. PCoA turned the distance matrix into coordinates that could be plotted and clustered. I chose the number of groups by mean silhouette width rather than by eye, and plotted it for both distance models (Figure 1): both peaked at k = 5 (0.806 and 0.787). The next best, k = 3, merged groups 1, 3 and 4, but those are three different genera and are clearly separate on PCoA axes 3–4 (Figure 3), which confirmed that five groups was the right choice.
+
+**Representatives.** I used the medoid of each group, the sequence with the smallest mean distance to the rest of its group. Unlike an average or consensus sequence, a medoid is always a real, observed sequence, and it is the most typical member of the group.
+
+**ORF prediction (Python).** I adapted the practical's longest-ORF method in two ways. It searches all six reading frames, because a gene's orientation is not known in advance. It also uses the bacterial genetic code (table 11) instead of the standard and mitochondrial codes used in the practical. I also added a check that records each ORF's first codon: each began with GTG or TTG, which are valid bacterial start codons. Together with each protein's length exactly matching full-length RpoB in RefSeq, this confirmed that the ORFs were complete. The next-longest ORF in any other frame was at most 712 amino acids, so the choice of frame was clear.
+
+**Identification (BLASTp).** Protein searches are more sensitive than DNA searches for finding homologues, because many DNA changes are synonymous. All five proteins were RpoB, which is a useful marker because it separates closely related species better than 16S rRNA. I chose references for taxonomic breadth, as the brief asks, rather than simply taking the top hits. The top hits were dominated by near-identical sequences from the same species, so a tree built from them would only have repeated the BLAST result. With references from the same species, the same genus and other genera, the tree could test each group's placement at each level.
+
+Choosing references needed judgement. An entry labelled *Gordonia amicalis* (WP_268898087.1) was 99.6% identical to *M. luteus* RpoB, even though *Gordonia* is in a different order, which suggests a misannotation, so I excluded it. For group 5, I first chose *S. simiae* (98.2%) as the other *Staphylococcus* species. Checking more carefully showed that *S. argenteus* (99.6%) and *S. schweitzeri* (99.5%), species only recently separated from *S. aureus*, were further down the list, hidden among thousands of *S. aureus* hits. I replaced *S. simiae* with *S. argenteus* and rebuilt the alignment and tree, and group 5 still grouped with *S. aureus* (96%). In future I would use BLAST's Taxonomy report, or exclude the dominant species from the search, to find close relatives more reliably.
+
+**Alignment.** Both alignments were made with Clustal Omega 1.2.4 on the EBI web server with default settings, following the web-based workflow of the Week 3 practical. The same software is available on the Blue Pebble HPC, but the web server needs no university login, so anyone can repeat the step using the job details above.
+
+**Phylogeny (R).** My first tree, from phylogeny.fr (BioNJ after Gblocks trimming), placed groups 1 and 3 wrongly, because trimming removed the variable sites that separate close relatives. I therefore built the tree in R, following the practical (`pml`, `optim.pml` with NNI, `bootstrap.pml`, AIC). I made two changes. First, I used protein models (WAG and LG), because the practical's JC and HKY models only apply to DNA. Second, I extended the practical's AIC comparison to include gamma-distributed rate variation across sites (+G), because the conserved core and the more variable regions of RpoB are unlikely to evolve at the same rate. Adding +G improved the fit greatly (ΔAIC ≈ 1,600–1,900), and LG+G was clearly the best model (ΔAIC = 195.5 over WAG+G). Without +G, WAG would have been chosen, so testing rate variation changed the choice of model. I used `set.seed(123)` so that the bootstrap values are the same each time the script is run. I plotted the tree as a phylogram with a scale bar, so that the maximum-likelihood branch lengths are visible, and labelled each representative with the outlets its group came from, so that the tree directly answers the outbreak question.
+
+---
+
+## Limitations and what I would do next
+
+- **One gene.** *rpoB* identifies species but not virulence. It cannot show whether the *S. aureus* isolates carry enterotoxin genes, or whether the isolates from outlets 1 and 2 are the same strain. The next steps would be enterotoxin-gene PCR and whole-genome sequencing compared with patient isolates.
+- **Unresolved species.** Group 2 cannot be separated from *L. argentoratensis* with RpoB alone (about one amino-acid difference; 65% bootstrap). This is expected: *L. argentoratensis* was a subspecies of *L. plantarum* until 2020, and the two share 95.6% average nucleotide identity, on the species boundary. They are best separated by *pheS* or *recA* sequencing (Li et al., 2020). This does not affect the conclusions, because neither species causes food poisoning.
+- **Group 5 and *S. argenteus*.** Group 5 is only narrowly separated from *S. argenteus* (99.6% identity; 96% bootstrap). *S. argenteus* has also caused staphylococcal food poisoning (Wakabayashi et al., 2018), so outlets 1 and 2 remain the priority either way.
+- **Sampling.** With only 8–15 isolates per outlet, low-level *S. aureus* contamination at other outlets could have been missed. More isolates per outlet would reduce this.
+- **Clustering and support.** k-means assumes compact clusters, which held for these well-separated groups but may not for less distinct data. The +I (invariant sites) model was not tested, and 100 bootstrap replicates were used to keep run times manageable; 1,000 would give more stable support values.
+- **Manual steps.** BLAST, reference selection and alignment were done on websites, so they are documented rather than scripted. With more time I would script them, for example by running BLAST and Clustal Omega on the Blue Pebble HPC and fetching sequences with NCBI E-utilities, so that the whole pipeline runs end to end.
+
+---
+
+## Author
+
+Sophia Wright, MSc Bioinformatics, University of Bristol
