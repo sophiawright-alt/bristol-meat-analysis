@@ -166,7 +166,7 @@ If the pipeline has been reproduced correctly, these values should match:
 | 3 | PCoA axes 1–4 explain 68.6%, 12.4%, 8.3% and 5.5%; best k = 5 (silhouette 0.806 with JC69, 0.787 with TN93; next best k = 3, 0.725 and 0.722); group sizes 22, 22, 22, 17, 17; JC69 and TN93 groups identical |
 | 3 | *S. aureus* group: 9 of 15 isolates at outlet 1, 8 of 15 at outlet 2, none elsewhere |
 | 4 | representatives: `Group1_outlet_05_seq033`, `Group2_outlet_08_seq092`, `Group3_outlet_05_seq074`, `Group4_outlet_02_seq053`, `Group5_outlet_02_seq077` |
-| 5 | one ORF per representative in forward frame 0, spanning the whole sequence|
+| 5 | one ORF per representative in forward frame 0, spanning the whole sequence; 1,168, 1,204, 1,162, 1,187 and 1,183 amino acids (groups 1–5); first codon GTG (groups 1–2) or TTG (groups 3–5) |
 | 6 | all top hits are DNA-directed RNA polymerase subunit β, 99.8–99.9% identity, E = 0.0 |
 | 8 | 26 sequences, 1,560 aligned positions |
 | 9 | AIC: LG+G 37201.42, WAG+G 37396.88, WAG 39025.82, LG 39079.91; bootstrap values as in Figure 5 |
