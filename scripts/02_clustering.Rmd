@@ -75,7 +75,7 @@ fig1 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Outlet)) +
   ) +
   theme_classic()
 fig1
-ggsave("../figures/fig1_pcoa_by_outlet.png", fig1, width = 7, height = 5, dpi = 300)
+ggsave("../figures/fig4_pcoa_by_outlet.png", fig1, width = 7, height = 5, dpi = 300)
 ```
 
 
@@ -144,7 +144,7 @@ plot(
 lines(k_values, tn93_silhouette, type = "b", pch = 17, col = "red")
 abline(v = 5, lty = 2, col = "grey50")
 legend("topright", legend = c("JC69", "TN93"), pch = c(19, 17), col = c("black", "red"), bty = "n")
-png("../figures/fig2_silhouette_by_k.png", width = 1800, height = 1200, res = 300)
+png("../figures/fig1_silhouette_by_k.png", width = 1800, height = 1200, res = 300)
 plot(k_values, mean_silhouette, type = "b", pch = 19, xlab = "Number of clusters (k)", ylab = "Mean silhouette width")
 lines(k_values, tn93_silhouette, type = "b", pch = 17, col = "red")
 abline(v = 5, lty = 2, col = "grey50")
@@ -197,7 +197,7 @@ fig2 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) + scale_co
   ) +
   theme_classic()
 fig2
-ggsave("../figures/fig3_pcoa_by_group.png", fig2, width = 7, height = 5, dpi = 300)
+ggsave("../figures/fig2_pcoa_by_group.png", fig2, width = 7, height = 5, dpi = 300)
 ```
 
 # Plot PCoA3 against PCoA4, coloured by k-means cluster
@@ -211,7 +211,7 @@ figS1 <- ggplot(pcoa_df, aes(x = PCoA3, y = PCoA4, colour = Clusters)) +
   ) +
   theme_classic()
 figS1
-ggsave("../figures/fig4_pcoa_axes3_4_by_group.png", figS1, width = 7, height = 5, dpi = 300)
+ggsave("../figures/fig3_pcoa_axes3_4_by_group.png", figS1, width = 7, height = 5, dpi = 300)
 ```
 
 # Compare groups with outlets
