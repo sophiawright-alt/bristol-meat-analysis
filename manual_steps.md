@@ -60,5 +60,5 @@ These steps were done on websites, so they are recorded here in enough detail fo
 - Model selection by AIC: LG+G 37201.42, WAG+G 37396.88, WAG 39025.82, LG 39079.91; LG+G selected
 - Support: 100 bootstrap replicates, `set.seed(123)`
 - Rooting: on *Escherichia coli* RpoB (NP_418414.1) with `root_node()`
-- Output: `figures/fig4_rpoB_tree.png`
+- Output: `figures/fig5_rpoB_tree.png`
 - Note: a BioNJ tree was first built on phylogeny.fr (MUSCLE + Gblocks, default settings), but Gblocks trimming removed too much variation to separate closely related sequences, so the final tree was built in R from the untrimmed Clustal Omega alignment.
